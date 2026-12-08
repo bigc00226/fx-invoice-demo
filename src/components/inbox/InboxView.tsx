@@ -213,7 +213,7 @@ function MessageView({ email, onOpen }: { email: Email; onOpen: (attId: string) 
           添付ファイル {email.attachments.length} 件
           <span className="font-normal text-slate-400">（クリックで原本を表示）</span>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {email.attachments.map((a) => {
             const res = state.attachmentResults[a.id];
             const doc = DOCS[a.docId];

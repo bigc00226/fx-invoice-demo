@@ -194,7 +194,7 @@ export function OverviewView() {
           title="システムの構成（Google Workspace 内で完結）"
           sub="納品するのは Google スプレッドシートと、その中で動く Google Apps Script（GAS）です。サーバーの用意や月額のシステム利用料はかかりません。"
         />
-        <div className="grid items-center gap-2 p-5 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
+        <div className="grid grid-cols-1 items-center gap-2 p-5 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
           <Arch icon={<Mail className="size-4" />} title="Gmail" sub="取引先ごとのラベル" />
           <Arrow />
           <Arch icon={<Timer className="size-4" />} title="Apps Script" sub="15分ごとに自動実行" tone="brand" />

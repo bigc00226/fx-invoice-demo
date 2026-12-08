@@ -74,12 +74,12 @@ export function SettingsView() {
         }
       />
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
         <div className="space-y-5">
           <Card>
             <CardHeader icon={<Scale className="size-5" />} title="判定基準（HKD の差額）" sub="輸出 HKD 合計 − 輸入 HKD 合計 の絶対値で判定します。" />
             <div className="p-5">
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <NumField label="OK とする差額" value={s.okMax} step={10} suffix="HKD 以内" onChange={(v) => set({ okMax: Math.min(v, s.reviewMax) })} />
                 <NumField label="要確認とする差額" value={s.reviewMax} step={50} suffix="HKD 以内（超えると NG）" onChange={(v) => set({ reviewMax: Math.max(v, s.okMax) })} />
               </div>
@@ -124,7 +124,7 @@ export function SettingsView() {
 
           <Card>
             <CardHeader icon={<Calculator className="size-5" />} title="検算・読取・円換算" />
-            <div className="grid gap-5 p-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2">
               <NumField label="行の検算の許容差" value={s.rowTolerance} step={0.5} suffix="HKD" hint="外貨額 × レート と HKD額 の差がこれ以内なら一致とみなします（端数対策）。" onChange={(v) => set({ rowTolerance: v })} />
               <NumField label="円換算レート" value={s.jpyPerHkd} step={0.01} suffix="円 ／ 1 HKD" hint="履歴リストの「差額 円」の計算に使います。" onChange={(v) => set({ jpyPerHkd: v })} />
               <NumField

@@ -100,7 +100,7 @@ export function OcrView() {
       />
 
       <Card className="mb-5 overflow-hidden">
-        <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="grid grid-cols-1 gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="bg-gradient-to-br from-brand-800 to-brand-950 p-6 text-white">
             <div className="flex items-center gap-2 text-xs font-semibold text-brand-200">
               <Sparkles className="size-4" />
@@ -111,7 +111,7 @@ export function OcrView() {
               AI の読み取りをそのまま信じず、計算で裏付けを取ります。合わない箇所は色を付けて人に知らせるので、読み間違いが「たまたま一致して OK」になることを防げます。
             </p>
           </div>
-          <div className="grid gap-px bg-slate-100 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-px bg-slate-100 sm:grid-cols-3">
             {[
               { t: "① 行ごとの検算", d: "外貨額 × レート ＝ HKD額 を全行で確認" },
               { t: "② 合計の検算", d: "明細の合計 ＝ 書類に書かれた合計 を確認" },
@@ -177,7 +177,7 @@ export function OcrView() {
         </div>
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader icon={<Coins className="size-5" />} title="月の枚数で試算する" sub="スライダーを動かすと、上の表の月額も変わります。" />
           <div className="p-5">

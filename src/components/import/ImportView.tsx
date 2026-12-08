@@ -180,7 +180,7 @@ export function ImportView() {
       )}
 
       {run && (
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
           <div className="space-y-5">
             <ProgressBar run={run} onSkip={skip} />
             {run.plan.items.length > 0 && <ItemsBoard run={run} shown={shown} />}
@@ -237,7 +237,7 @@ function IdleView({
 }) {
   const evals = useEvaluations();
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
       <Card>
         <CardHeader
           icon={<MailOpen className="size-5" />}
