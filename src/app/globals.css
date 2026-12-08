@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-hand: var(--font-caveat), "Segoe Print", "Bradley Hand", cursive;
+  --font-type: var(--font-courier-prime), "Courier New", Courier, monospace;
+  --font-cjk: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Sans", "Meiryo", sans-serif;
+}
+
+@theme {
+  --color-brand-50: #f2f6fb;
+  --color-brand-100: #e1eaf5;
+  --color-brand-200: #c3d4ea;
+  --color-brand-300: #97b4d9;
+  --color-brand-400: #628bc2;
+  --color-brand-500: #3f6aa9;
+  --color-brand-600: #2e538f;
+  --color-brand-700: #264474;
+  --color-brand-800: #213a60;
+  --color-brand-900: #1d3150;
+  --color-brand-950: #111e33;
+
+  --color-ink: #16233a;
+  --color-canvas: #f4f6f9;
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-line-in: line-in 0.25s ease-out both;
+  --animate-soft-pulse: soft-pulse 1.6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateX(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes soft-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 書類（紙）の質感 ---------- */
+.paper {
+  background-color: #fdfcf7;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.39 0 0 0 0 0.33 0 0 0 0.075 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.paper-scan {
+  background-color: #fbfbf8;
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.025), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.03)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.desk {
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(135deg, #3b3632 0%, #2a2623 55%, #201d1b 100%);
+}
+
+.photo-shadow {
+  box-shadow:
+    0 18px 30px -10px rgba(0, 0, 0, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, transparent 62%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- スプレッドシート風グリッド ---------- */
+.sheet {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+}
+.sheet th.colhead,
+.sheet td.rowhead {
+  background: #f1f3f6;
+  color: #5b6577;
+  font-weight: 500;
+  font-size: 11px;
+  text-align: center;
+  user-select: none;
+}
+.sheet th.colhead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 22px;
+  border-bottom: 1px solid #d5dae2;
+  border-right: 1px solid #e1e5eb;
+}
+.sheet td.rowhead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 38px;
+  min-width: 38px;
+  border-right: 1px solid #d5dae2;
+  border-bottom: 1px solid #e1e5eb;
+}
+.sheet td.cell {
+  border-right: 1px solid #e6e9ee;
+  border-bottom: 1px solid #e6e9ee;
+  height: 26px;
+  padding: 0 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 1px;
+}
+.sheet td.cell.selected {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(63, 106, 169, 0.22);
+}
+
+@media print {
+  aside,
+  header {
+    display: none !important;
+  }
+}
